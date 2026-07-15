@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มีเรื่องสำคัญจะบอก... 🥺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec, #ffd1dc, #ffe6ea);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .emoji-box {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 60px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4081, #ff6e40);
+            color: white;
+            z-index: 100;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-no {
+            background-color: #f5f5f5;
+            color: #888;
+            position: relative;
+        }
+
+        /* ส่วนแสดงผลหลังจากตอบตกลง */
+        .success-content {
+            display: none;
+        }
+
+        .success-content h2 {
+            color: #e91e63;
+            font-size: 28px;
+            margin-top: 15px;
+        }
+
+        /* เอฟเฟกต์หัวใจลอย */
+        .heart {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-box">
+        <div class="emoji-box">🥺👉👈</div>
+        <h1>เราชอบแกมานานแล้ว...</h1>
+        <p>เป็นแฟนกับเรานะ! สัญญาว่าจะดูแลอย่างดีเลย 💖</p>
+        
+        <div class="btn-group">
+            <button class="btn-yes" id="btn-yes" onclick="acceptLove()">เป็น!</button>
+            <button class="btn-no" id="btn-no">ไม่เป็น</button>
+        </div>
+    </div>
+
+    <div class="container success-content" id="success-box">
+        <div class="emoji-box">🥰🎉อ๊ายยย</div>
+        <h2>เย้! เป็นแฟนกันแล้วนะ! 💖</h2>
+        <p style="margin-top: 15px; margin-bottom: 0;">ห้ามเปลี่ยนใจแล้วนะ เตรียมตัวรับความคลั่งรักได้เลยยย~ 💏</p>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        let yesScale = 1;
+
+        // ฟังก์ชันทำให้ปุ่ม "ไม่เป็น" วิ่งหนี
+        function runAway() {
+            // คำนวณขนาดหน้าจอ เพื่อไม่ให้ปุ่มวิ่งออกนอกขอบ
+            const maxX = window.innerWidth - btnNo.clientWidth - 50;
+            const maxY = window.innerHeight - btnNo.clientHeight - 50;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            // ทุกครั้งที่พยายามกดปุ่มไม่ ปุ่ม "เป็น!" จะใหญ่ขึ้น
+            yesScale += 0.2;
+            btnYes.style.transform = `scale(${yesScale})`;
+        }
+
+        // รองรับทั้งการเอาเมาส์ชี้ (คอมพิวเตอร์) และการเอานิ้วแตะ (มือถือ)
+        btnNo.addEventListener('mouseover', runAway);
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // ป้องกันไม่ให้กดโดน
+            runAway();
+        });
+
+        // ถ้าพยายามฝืนคลิกได้ ก็ให้วิ่งหนีอยู่ดี ฮาๆ
+        btnNo.addEventListener('click', function(e) {
+            e.preventDefault();
+            runAway();
+        });
+
+        // ฟังก์ชันเมื่อกดตอบตกลง
+        function acceptLove() {
+            document.getElementById('question-box').style.display = 'none';
+            document.getElementById('success-box').style.display = 'block';
+            
+            // ซ่อนปุ่มที่วิ่งหนีไป
+            btnNo.style.display = 'none';
+
+            // เริ่มปล่อยฝนหัวใจ
+            createHearts();
+        }
+
+        // ฟังก์ชันสร้างฝนหัวใจ
+        function createHearts() {
+            const emojis = ['💖', '💕', '💘', '🥰', '😍', '🌹', '✨'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                heart.style.opacity = Math.random();
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                
+                document.body.appendChild(heart);
+
+                // ลบหัวใจทิ้งเมื่อลอยสุดหน้าจอเพื่อไม่ให้เครื่องหน่วง
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
